@@ -76,6 +76,10 @@ should stop being prose and **become a check** in `.ssot/config.json`.
 
 ## Contribute the general lesson to digital_evolution
 
+Home: **https://github.com/damjanZGB/digital_evolution** (public — rules + this skill).
+Private staging for unvalidated stories: `digital_evolution_local`.
+
+
 When a lesson would help an agent in a *different* project, contribute the generalized form:
 
 ```bash
@@ -88,7 +92,17 @@ python tools/evolution.py record \
 **Nothing project-identifying may cross that boundary** — no code, paths, URLs, hosts, symbol names
 or secrets. A rejection returns the offending fragment and how to rewrite it; treat it as the
 teaching step, rewrite, and resubmit. A contribution is sealed as a *story* and is **not believed or
-published** until five distinct owners independently report the same pattern.
+published** until five distinct **contexts** report it. A context is
+`contributor · agent · environment · stack`: a report counts only if **at least one differs** from an
+existing one, and the experience grades stronger the more of them differ — `local` → `cross-project`
+→ `cross-stack` → `universal`. Pass the dimensions explicitly so the grading is accurate:
+
+```bash
+python tools/evolution.py record --lesson "..." --context "..."   --stack cpp-qt --agent claude-opus --environment <repo>
+```
+
+Never fabricate corroboration to reach the threshold — it defeats the only thing the repository is
+for.
 
 Test a draft without storing anything: `python tools/evolution.py check --text "..."`.
 
